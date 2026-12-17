@@ -50,7 +50,7 @@ export function TableRow({ className, ...props }: TableRowProps) {
 export function TableHead({ sort, onSort, scope = "col", className, children, ...props }: TableHeadProps) {
   const Arrow = arrows[sort ?? "none"];
   return (
-    <th scope={scope} aria-sort={sort ?? (onSort && "none")} className={cn("h-10 px-3 text-left font-medium whitespace-nowrap text-muted-foreground", className)} {...props}>
+    <th scope={scope} aria-sort={sort ?? (onSort ? "none" : undefined)} className={cn("h-10 px-3 text-left font-medium whitespace-nowrap text-muted-foreground", className)} {...props}>
       {onSort ? (
         <button type="button" onClick={onSort} className={cn(focusRing, "inline-flex items-center gap-1 rounded-sm py-1 hover:text-foreground")}>
           {children}
